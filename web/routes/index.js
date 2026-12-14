@@ -56,7 +56,7 @@ router.get('/:filename', async (req, res, next) => {
         .setHeader('Connection', 'keep-alive')
         .setHeader('Content-Transfer-Encoding', 'binary')
         .setHeader('ETag', data.ETag)
-        .setHeader('Cache-Control', `max-age=${day*7}`);
+        .setHeader('Cache-Control', `max-age=${day*31}`);
 
       // If specific range was requested set proper headers
       // Reference https://github.com/meloncholy/vid-streamer/blob/master/index.js#L213
@@ -76,11 +76,11 @@ router.get('/:filename', async (req, res, next) => {
       if (err?.$response?.statusCode === 404) {
         cache.set(filename, { statusCode: 404 });
         // Each failed AWS request should consume DDoS tokens
-        void ddosLimiter.consume(req.ip, 10).catch();
+        void ddosLimiter.consume(req.ip, 10).catch(() => {});
         return res.sendStatus(404);
       }
 
-      logger.error('Error while serving file', err);
+      logger.error({ err }, 'Error while serving file');
       res.sendStatus(500);
     })
 });

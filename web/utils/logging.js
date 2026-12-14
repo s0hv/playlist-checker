@@ -1,14 +1,8 @@
 import pino from 'pino';
 import * as path from 'path';
 
-const loggerFormat = process.env.EXPRESS_LOG_FORMAT || "{res.statusCode} {req.method} {responseTime}ms {ip} {urlDecoded} {err.stack}";
-
-const customFormat = (info) => {
-  if (info instanceof Error || info.stack) {
-    return `${info.timestamp} [${info.level}]: ${info.message} ${info.stack}`;
-  }
-  return `${info.timestamp} [${info.level}]: ${info.message}`;
-}
+const loggerFormat = process.env.EXPRESS_LOG_FORMAT
+  || "{if req}{res.statusCode} {req.method} {responseTime}ms {ip} {urlDecoded} {end}{msg} {err.stack}";
 
 export const getTransports = () => {
   /** @type {(pino.TransportPipelineOptions | pino.TransportTargetOptions)[]} */

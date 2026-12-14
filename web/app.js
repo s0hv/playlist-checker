@@ -33,7 +33,7 @@ app.use('*catchAll', async (req, res) => {
   res.status(404).end()
   // When bogus URLs are requested, consume many tokens from the ddos limiter
   await ddosLimiter.consume(req.ip, 20)
-    .catch()
+    .catch(() => {})
 })
 
 // Error handler so pino can log errors

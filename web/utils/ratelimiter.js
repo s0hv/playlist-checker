@@ -18,7 +18,7 @@ const redis = new Redis(process.env.REDIS_URL, {
 });
 
 redis.on('error', err => {
-  logger.error('Redis error', err);
+  logger.error({ err }, 'Redis error');
 });
 
 // In case redis breaks allow some request to go through
